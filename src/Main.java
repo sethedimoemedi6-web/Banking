@@ -10,6 +10,7 @@ public class Main {
                 "Nyenyedzi","3463737","ACC-002",1000000);
 
         c.transfer(ca,500_000.00);
+
         System.out.println("Ca's balance is " + ca.getBalance());
     }
 }

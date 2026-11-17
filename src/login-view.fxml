@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="800.0" prefWidth="390.0" spacing="8.0" styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="LoginView">
+    <padding>
+        <Insets bottom="28.0" left="24.0" right="24.0" top="80.0" />
+    </padding>
+    <children>
+        <Label styleClass="top-title" text="Welcome back" />
+        <Label styleClass="top-sub" text="Sign in to continue" />
+        <VBox spacing="8.0" styleClass="panel">
+            <padding>
+                <Insets bottom="22.0" left="20.0" right="20.0" top="22.0" />
+            </padding>
+            <VBox.margin>
+                <Insets top="24.0" />
+            </VBox.margin>
+            <children>
+                <Label styleClass="field-label" text="EMAIL" />
+                <TextField fx:id="emailField" promptText="Enter your email" />
+                <Label styleClass="field-label" text="PASSWORD" />
+                <PasswordField fx:id="passwordField" onAction="#handleLogin" promptText="Enter your password" />
+                <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
+                <Button maxWidth="Infinity" onAction="#handleLogin" styleClass="primary-btn" text="Log in" />
+            </children>
+        </VBox>
+        <HBox alignment="CENTER" spacing="4.0">
+            <children>
+                <Label styleClass="top-sub" text="New here?" />
+                <Button onAction="#handleCreateAccount" styleClass="link-btn-dark" text="Create account" />
+            </children>
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </HBox>
+        <Label alignment="CENTER" maxWidth="Infinity" styleClass="top-sub" text="Demo login: demo@nswazwi.bw / demo123" />
+    </children>
+</VBox>

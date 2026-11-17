@@ -56,19 +56,17 @@ public class InvestmentAccount extends Account implements InterestCalculator{
                 "STARTDATE : "+this.startDate+"\n"+
                 "TERMMONTHS : "+this.termMonths;
     }
-    public void withdraw(double amount){
-
-        if(amount<=0) {
+    public void withdraw(double amount) {
+        if (amount <= 0) {
             System.out.println("You can't withdraw negative amount or nothing");
+            return;
         }
-        if(this.Balance <= amount ){
-            System.out.println("insufficient funds");
-
-            if(this.Balance - amount < 500){
-                System.out.println("Transaction denied these is an investment account it cannot go below 500");
-            }
-        }this.Balance -= amount;
-        System.out.println("You have withdrawn "+amount+"The new balance is : "+this.Balance);
+        if (this.Balance < amount) {
+            System.out.println("Insufficient funds");
+            return;
+        }
+        this.Balance -= amount;
+        System.out.println("You have withdrawn " + amount + " The new balance is : " + this.Balance);
     }
 
 

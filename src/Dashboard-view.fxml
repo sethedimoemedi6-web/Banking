@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="800.0" prefWidth="390.0" styleClass="page-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="DashboardView">
+    <content>
+        <VBox spacing="16.0" styleClass="screen">
+            <padding>
+                <Insets bottom="24.0" left="20.0" right="20.0" top="30.0" />
+            </padding>
+            <children>
+                <VBox spacing="2.0">
+                    <children>
+                        <Label fx:id="greetingLabel" styleClass="top-sub" text="Good morning" />
+                        <Label fx:id="nameLabel" styleClass="top-title" text="Customer" />
+                    </children>
+                </VBox>
+                <VBox spacing="6.0" styleClass="balance-card">
+                    <children>
+                        <Label styleClass="balance-label" text="Total Balance" />
+                        <Label fx:id="totalLabel" styleClass="balance-amount" text="P 0.00" />
+                        <Label fx:id="countLabel" styleClass="balance-sub" text="0 accounts" />
+                    </children>
+                </VBox>
+                <HBox spacing="10.0">
+                    <children>
+                        <Button maxWidth="Infinity" onAction="#handleAddMoney" styleClass="action-btn" text="＋  Add Money" HBox.hgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" onAction="#handleSend" styleClass="action-btn" text="➤  Send" HBox.hgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="action-btn" text="⏻  Log out" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+                <VBox spacing="8.0" styleClass="panel">
+                    <padding>
+                        <Insets bottom="14.0" left="16.0" right="16.0" top="16.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="section-title" text="My Accounts" />
+                        <ListView fx:id="accountList" onMouseClicked="#handleAccountClicked" prefHeight="190.0" />
+                    </children>
+                </VBox>
+                <VBox spacing="8.0" styleClass="panel">
+                    <padding>
+                        <Insets bottom="14.0" left="16.0" right="16.0" top="16.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="section-title" text="Recent Transactions" />
+                        <ListView fx:id="transactionList" prefHeight="190.0" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
