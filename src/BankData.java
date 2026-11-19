@@ -5,78 +5,85 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * DATA STORAGE (in memory for now).
- * This is the ONLY class that will be replaced when we add JDBC.
- * Everything else (screens, rules) keeps calling these same methods.
+ * DATA STORAGE.
+ * STEP A: customers now live in the SQL Server Customer table (through CustomerDAO).
+ * Accounts and transactions are STILL in memory. Step B moves them to the database too.
  */
 public class BankData {
 
-    private static final Map<String, Customer> customers = new HashMap<>();
-    private static final Map<String, String> passwords = new HashMap<>();
+    private static final CustomerDAO customerDAO = new CustomerDAO();
+
+    // still in memory for now
     private static final Map<String, List<Account>> accounts = new HashMap<>();
     private static final Map<String, List<String[]>> transactions = new HashMap<>();   // {title, subtitle, amountText}
+    private static int nextAccountNumber = 100;
 
     private static Customer currentCustomer;
-    private static int nextAccountNumber = 100;
 
     private static String key(String email) {
         return email.trim().toLowerCase();
     }
 
-    // ---------- customers ----------
+    // ---------- customers (DATABASE) ----------
     public static boolean emailExists(String email) {
-        return customers.containsKey(key(email));
+        return customerDAO.emailExists(email);
     }
 
     public static void saveCustomer(Customer customer, String password, Account... startingAccounts) {
-        String k = key(customer.getEmail());
-        customers.put(k, customer);
-        passwords.put(k, password);
-        accounts.put(k, new ArrayList<>(List.of(startingAccounts)));
-        transactions.put(k, new ArrayList<>());
+        customerDAO.insert(customer, password);                               // goes into SQL Server
+        accounts.put(key(customer.getEmail()), new ArrayList<>(List.of(startingAccounts)));   // memory
+        transactions.put(key(customer.getEmail()), new ArrayList<>());
     }
 
     public static Customer findCustomer(String email) {
-        return customers.get(key(email));
+        return customerDAO.findByEmail(email);
     }
 
     public static boolean passwordMatches(String email, String password) {
-        return password.equals(passwords.get(key(email)));
+        String stored = customerDAO.findPassword(email);
+        return stored != null && stored.equals(password);
     }
 
-    // ---------- accounts ----------
+    // ---------- accounts (memory for now) ----------
     public static List<Account> getAccounts(Customer customer) {
-        return accounts.get(key(customer.getEmail()));
+        return accounts.computeIfAbsent(key(customer.getEmail()), k -> new ArrayList<>());
     }
 
     public static String newAccountNumber() {
         return String.format("SAV-%04d", nextAccountNumber++);
     }
 
-    // ---------- transactions ----------
+    // ---------- transactions (memory for now) ----------
     public static void addTransaction(Customer customer, String title, String subtitle, String amountText) {
-        transactions.get(key(customer.getEmail())).add(0, new String[]{title, subtitle, amountText});
+        transactions.computeIfAbsent(key(customer.getEmail()), k -> new ArrayList<>())
+                .add(0, new String[]{title, subtitle, amountText});
     }
 
     public static List<String[]> getTransactions(Customer customer) {
-        return transactions.get(key(customer.getEmail()));
+        return transactions.computeIfAbsent(key(customer.getEmail()), k -> new ArrayList<>());
     }
 
     // ---------- who is logged in ----------
     public static Customer getCurrentCustomer() { return currentCustomer; }
     public static void setCurrentCustomer(Customer c) { currentCustomer = c; }
 
-    // ---------- demo customer so you can test straight away ----------
+    // ---------- demo customer (login: demo@nswazwi.bw / demo123) ----------
     public static void loadDemoData() {
         Customer demo = new Customer("Individual", "Demo Customer", "Gaborone",
                 "demo@nswazwi.bw", "71234567", "Next Of Kin");
 
-        saveCustomer(demo, "demo123",
+        // The demo customer goes into the database only the first time.
+        if (!emailExists(demo.getEmail())) {
+            customerDAO.insert(demo, "demo123");
+        }
+
+        // Its accounts are rebuilt in memory every time the app starts (until Step B).
+        accounts.put(key(demo.getEmail()), new ArrayList<>(List.of(
                 new SavingsAccount("Demo Customer", "ID001", "SAV-0012", 18450.00,
                         LocalDate.now().plusMonths(12), LocalDate.now(), 18450.00, 0.05, 12),
                 new ChequeAccount("Nswazwi Traders", "Gaborone", "Demo Customer", "ID001", "CHQ-0045", 6230.50),
                 new InvestmentAccount("Demo Customer", "ID001", "INV-0007", 12000.00,
-                        12000.00, 8.5, 500, LocalDate.now(), 24));
+                        12000.00, 8.5, 500, LocalDate.now(), 24))));
+        transactions.putIfAbsent(key(demo.getEmail()), new ArrayList<>());
     }
 }
-
