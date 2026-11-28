@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="800.0" prefWidth="390.0" spacing="8.0" styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="TransferView">
+    <padding>
+        <Insets bottom="28.0" left="24.0" right="24.0" top="80.0" />
+    </padding>
+    <children>
+        <Label styleClass="top-title" text="Send money" />
+        <Label styleClass="top-sub" text="Move money between your accounts" />
+        <VBox spacing="8.0" styleClass="panel">
+            <padding>
+                <Insets bottom="22.0" left="20.0" right="20.0" top="22.0" />
+            </padding>
+            <VBox.margin>
+                <Insets top="24.0" />
+            </VBox.margin>
+            <children>
+                <Label styleClass="field-label" text="FROM" />
+                <ComboBox fx:id="fromBox" maxWidth="Infinity" promptText="Choose account" />
+                <Label styleClass="field-label" text="TO" />
+                <ComboBox fx:id="toBox" maxWidth="Infinity" promptText="Choose account" />
+                <Label styleClass="field-label" text="AMOUNT (BWP)" />
+                <TextField fx:id="amountField" promptText="0.00" />
+                <Label fx:id="messageLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
+                <Button maxWidth="Infinity" onAction="#handleSend" styleClass="primary-btn" text="Send money" />
+                <Button maxWidth="Infinity" onAction="#handleBack" styleClass="outline-btn" text="Back to dashboard" />
+            </children>
+        </VBox>
+    </children>
+</VBox>

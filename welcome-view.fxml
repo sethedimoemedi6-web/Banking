@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="800.0" prefWidth="390.0" spacing="10.0" styleClass="dark-screen" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="WelcomeView">
+    <padding>
+        <Insets bottom="28.0" left="28.0" right="28.0" top="80.0" />
+    </padding>
+    <children>
+        <Label styleClass="welcome-title" text="Your Money" />
+        <Label styleClass="welcome-accent" text="Better Days" />
+        <Label styleClass="welcome-sub" text="Save, spend, and grow your wealth&#10;— all in one simple place.Biga mari, shingisa ,kudza mari pathu ba ngomepela&#10;" wrapText="true" />
+        <StackPane VBox.vgrow="ALWAYS">
+            <children>
+                <Region maxHeight="150.0" maxWidth="240.0" rotate="-12.0" styleClass="welcome-card" />
+                <Region maxHeight="28.0" maxWidth="38.0" rotate="-12.0" styleClass="welcome-chip" translateX="-75.0" translateY="-28.0" />
+                <Label rotate="-12.0" styleClass="welcome-card-text" text="Nswazwi Village Bank" translateX="10.0" translateY="30.0" />
+            </children>
+        </StackPane>
+        <Button maxWidth="Infinity" onAction="#handleGetStarted" styleClass="light-btn" text="Get Started  →" />
+        <Button maxWidth="Infinity" onAction="#handleHaveAccount" styleClass="link-btn" text="I already have an account" />
+    </children>
+</VBox>
