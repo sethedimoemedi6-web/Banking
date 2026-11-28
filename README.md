@@ -1,1 +1,1 @@
-# Banking
+These is my second java project for second year first semester where i am building a banking software that allows customer to register an account and use the system to make transactions their information and activities are saved in a database which is local hosted
